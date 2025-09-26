@@ -1,0 +1,43 @@
+{
+    "name": "@ckb-js-std/utils",
+    "version": "0.1.0",
+    "description": "",
+    "license": "MIT",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "build:types": "tsc -p tsconfig.json --emitDeclarationOnly",
+        "build:release": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --legal-comments=none --outfile=dist/index.js",
+        "build:debug": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --sourcemap=inline --sources-content=true --define:__DEV__=true --outfile=dist/index.debug.js",
+        "build": "rimraf dist && pnpm build:types && pnpm build:release && pnpm build:debug",
+        "typecheck": "tsc -p tsconfig.build.json --noEmit",
+        "test": "vitest run --reporter=dot"
+    },
+    "devDependencies": {
+        "esbuild": "^0.24",
+        "rimraf": "^6"
+    },
+    "dependencies": {
+        "@ckb-js-std/bindings": "^1.0.0",
+        "@ckb-js-std/core": "^1.0.0"
+    }
+}

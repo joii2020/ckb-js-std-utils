@@ -1,0 +1,12 @@
+{
+  "name": "utils-monorepo",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r --filter @ckb-js-std/utils build",
+    "build-examples": "pnpm -C examples run build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:examples": "pnpm -r --filter ./examples/* dev",
+    "ci": "pnpm -v && pnpm i --frozen-lockfile && pnpm typecheck && pnpm test && pnpm build"
+  }
+}
