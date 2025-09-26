@@ -26,15 +26,16 @@
     },
     "scripts": {
         "build:types": "tsc -p tsconfig.json --emitDeclarationOnly",
-        "build:release": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --legal-comments=none --outfile=dist/index.js",
-        "build:debug": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --sourcemap=inline --sources-content=true --define:__DEV__=true --outfile=dist/index.debug.js",
+        "build:release": "esbuild src/index.ts --bundle --format=esm --platform=neutral --external:@ckb-js-std/bindings --target=es2022 --legal-comments=none --outfile=dist/index.js",
+        "build:debug": "esbuild src/index.ts --bundle --format=esm --platform=neutral --external:@ckb-js-std/bindings --target=es2022 --sourcemap=inline --sources-content=true --define:__DEV__=true --outfile=dist/index.debug.js",
         "build": "rimraf dist && pnpm build:types && pnpm build:release && pnpm build:debug",
         "typecheck": "tsc -p tsconfig.build.json --noEmit",
         "test": "vitest run --reporter=dot"
     },
     "devDependencies": {
         "esbuild": "^0.24",
-        "rimraf": "^6"
+        "rimraf": "^6",
+        "typescript": "~5.8.2"
     },
     "dependencies": {
         "@ckb-js-std/bindings": "^1.0.0",

@@ -6,7 +6,11 @@
     "build-examples": "pnpm -C examples run build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
+    "clean": "rimraf packages/utils/dist/ && pnpm -C examples clean",
     "dev:examples": "pnpm -r --filter ./examples/* dev",
     "ci": "pnpm -v && pnpm i --frozen-lockfile && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "rimraf": "~6.0.1"
   }
 }
